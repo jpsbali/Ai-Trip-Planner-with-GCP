@@ -7,7 +7,6 @@ logger = get_logger(__name__)
 
 class TravelPlanner:
     def __init__(self):
-        self.messages = []
         logger.info("TravelPlanner initialized")
 
     def create_itinerary(
@@ -20,6 +19,8 @@ class TravelPlanner:
         month: str | None = None
     ):
         try:
+            # Initialize messages list inside the method for stateless behavior.
+            messages = []
             user_prompt = f"""
             Plan a {days}-day trip to {city}
 
@@ -31,14 +32,13 @@ class TravelPlanner:
             Provide a detailed itinerary.
             """
 
-            self.messages.append(HumanMessage(content=user_prompt))
+            messages.append(HumanMessage(content=user_prompt))
 
             response = agent.invoke({
-                "messages": self.messages
+                "messages": messages
             })
 
             final_answer = response["messages"][-1].content
-            self.messages.append(AIMessage(content=final_answer))
 
             return final_answer
 

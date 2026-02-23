@@ -1,21 +1,23 @@
-venv/
-.env
-logs/
-AI_TRAVEL_PLANNER_AGENT.egg-info/
-tenv/
-
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
 
-.Python
-.env
-.env/
+# Virtual Environments
 venv/
+env/
+.venv/
 
-*.log
-logs/
+# Environment Variables (Sensitive Data)
+.env
 
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE Settings
 .vscode/
-*.egg-info
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
